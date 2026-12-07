@@ -9,6 +9,10 @@ interface Short {
   link: string;
 }
 
+app.get("/", (req: Request, res: Response) => {
+  return res.status(404).send("Link not found. Please specify url after /");
+});
+
 app.get("/:name", async (req: Request, res: Response) => {
 
   console.log(`New request to ${req.params.name}`)
