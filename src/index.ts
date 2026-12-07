@@ -11,6 +11,8 @@ interface Short {
 
 app.get("/:name", async (req: Request, res: Response) => {
 
+  console.log(`New request to ${req.params.name}`)
+
   try {
     const short = await db<Short>('short').select("*").where("name", req.params.name).first();
 
